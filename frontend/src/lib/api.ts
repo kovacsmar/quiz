@@ -11,9 +11,6 @@ export const solutionProjectID = import.meta.env.VITE_SOLUTION_PROJECT_ID;
 export async function getQuestion(): Promise<Quiz> {
   const response = await fetch(getQuestionURL, {
     method: "GET",
-    headers: {
-      "X-Api-Key": questionApiToken,
-    },
   });
 
   if (!response.ok) {
