@@ -14,9 +14,9 @@
     data = getQuestion();
   }
 
-  async function findSolution(tippID: number) {
+  async function findSolution(tippID: number, questionID: number) {
     isSolution = true;
-    solution = getSolution(tippID);
+    solution = getSolution(tippID, questionID);
   }
 
   fetchQuestion();
@@ -64,7 +64,7 @@
       <div>
         <p>{quiz.question}</p>
         {#each quiz.answares as answares}
-          <button onclick={() => findSolution(answares.id)}
+          <button onclick={() => findSolution(answares.id, quiz.id)}
             >{answares.answare}</button
           >
         {/each}

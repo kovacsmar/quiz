@@ -21,14 +21,12 @@ export async function getQuestion(): Promise<Quiz> {
   return data as Quiz;
 }
 
-export async function getSolution(tippID: number): Promise<Solution> {
-  const response = await fetch(getSolutionURL, {
+export async function getSolution(
+  tippID: number,
+  questionID: number,
+): Promise<Solution> {
+  const response = await fetch(`${getSolutionURL}/${questionID}`, {
     method: "POST",
-    headers: {
-      "X-Api-Key": solutionApiToken,
-      "X-Project-Id": solutionProjectID,
-      "Content-Type": "application/json",
-    },
     body: JSON.stringify({
       tippid: tippID,
     }),

@@ -6,13 +6,26 @@ type Answare struct {
 }
 
 type Question struct {
-	ID       int        `json:"id"`
-	Question string     `json:"question"`
-	Answares [4]Answare `json:"answares"`
+	Question   string    `json:"question"`
+	Answares   []Answare `json:"answares"`
+	SolutionID int       `json:"solutionid"`
+}
+
+type QuestionResponse struct {
+	ID       int       `json:"id"`
+	Question string    `json:"question"`
+	Answares []Answare `json:"answares"`
+}
+
+type Questions struct {
+	Questions []Question `json:"questions"`
 }
 
 type Solution struct {
 	TippID     int `json:"tippid"`
 	SolutionID int `json:"solutionid"`
-	Score      int `json:"score"`
+}
+
+type Tipp struct {
+	TippID int `json:"tippid"`
 }

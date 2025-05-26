@@ -6,5 +6,4 @@ export interface Quiz {
 export interface Solution {
   tippid: number;
   solutionid: number;
-  score: number;
 }

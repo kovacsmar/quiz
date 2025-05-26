@@ -1,0 +1,14 @@
+{
+  "questions": [
+    {
+      "question": "Teszt kerdes",
+      "answares": [
+        { "id": 0, "answare": "Rossz valasz" },
+        { "id": 1, "answare": "Rossz valasz" },
+        { "id": 2, "answare": "Helyes valasz" },
+        { "id": 3, "answare": "Rossz valasz" }
+      ],
+      "solutionid": 2
+    }
+  ]
+}

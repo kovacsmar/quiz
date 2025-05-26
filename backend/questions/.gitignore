@@ -1,2 +1,10 @@
 build/*
-local/*
+
+##########################
+# SAM local test related #
+##########################
+
+template.yaml
+samconfig.toml
+data.json
+.aws-sam/*
