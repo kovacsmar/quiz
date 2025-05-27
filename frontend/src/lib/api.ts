@@ -2,11 +2,8 @@ import type { Quiz } from "./model";
 import type { Solution } from "./model";
 
 export const getQuestionURL = import.meta.env.VITE_GET_URL;
-export const questionApiToken = import.meta.env.VITE_QUESTION_API_TOKEN;
 
 export const getSolutionURL = import.meta.env.VITE_SOLUTION_URL;
-export const solutionApiToken = import.meta.env.VITE_SOLUTION_API_TOKEN;
-export const solutionProjectID = import.meta.env.VITE_SOLUTION_PROJECT_ID;
 
 export async function getQuestion(): Promise<Quiz> {
   const response = await fetch(getQuestionURL, {
@@ -21,15 +18,9 @@ export async function getQuestion(): Promise<Quiz> {
   return data as Quiz;
 }
 
-export async function getSolution(
-  tippID: number,
-  questionID: number,
-): Promise<Solution> {
+export async function getSolution(questionID: number): Promise<Solution> {
   const response = await fetch(`${getSolutionURL}/${questionID}`, {
-    method: "POST",
-    body: JSON.stringify({
-      tippid: tippID,
-    }),
+    method: "GET",
   });
 
   if (!response.ok) {

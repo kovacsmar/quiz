@@ -145,17 +145,7 @@ func answerHandler(request events.APIGatewayProxyRequest) (events.APIGatewayProx
 		}, err
 	}
 
-	var tip Tipp
-
-	if err := json.Unmarshal([]byte(request.Body), &tip); err != nil {
-		return events.APIGatewayProxyResponse{
-			StatusCode: 500,
-			Body:       `{ "error": "Internal server error"`,
-		}, nil
-	}
-
 	res := Solution{
-		TippID:     tip.TippID,
 		SolutionID: questions.Questions[qID].SolutionID,
 	}
 
@@ -170,11 +160,11 @@ func answerHandler(request events.APIGatewayProxyRequest) (events.APIGatewayProx
 
 	h := map[string]string{
 		"Access-Control-Allow-Origin":  corsAllowOrigin,
-		"Access-Control-Allow-Methods": "POST",
+		"Access-Control-Allow-Methods": "GET",
 		"Access-Control-Allow-Headers": "Content-Type",
 	}
 
-	if request.HTTPMethod == "POST" {
+	if request.HTTPMethod == "GET" {
 		return events.APIGatewayProxyResponse{
 			Headers:    h,
 			Body:       string(r),

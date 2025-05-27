@@ -4,6 +4,5 @@ export interface Quiz {
   answares: { id: number; answare: string }[];
 }
 export interface Solution {
-  tippid: number;
   solutionid: number;
 }

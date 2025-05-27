@@ -7,16 +7,20 @@
   let data: Promise<Quiz> | null = $state(null);
   let solution: Promise<Solution> | null = $state(null);
 
+  let tipp: number | null = $state(null);
+
   let isSolution: boolean = $state(false);
 
   async function fetchQuestion() {
     isSolution = false;
+    tipp = null;
     data = getQuestion();
   }
 
-  async function findSolution(tippID: number, questionID: number) {
+  async function findSolution(tippid: number, questionID: number) {
     isSolution = true;
-    solution = getSolution(tippID, questionID);
+    tipp = tippid;
+    solution = getSolution(questionID);
   }
 
   fetchQuestion();
@@ -34,13 +38,13 @@
             {#each quiz.answares as answares}
               {#if answares.id === sol.solutionid}
                 <button disabled class="correct">{answares.answare}</button>
-              {:else if answares.id === sol.tippid}
+              {:else if answares.id === tipp}
                 <button disabled class="dang">{answares.answare}</button>
               {:else}
                 <button disabled>{answares.answare}</button>
               {/if}
             {/each}
-            {#if sol.tippid && sol.solutionid && sol.tippid === sol.solutionid}
+            {#if tipp && sol.solutionid && tipp === sol.solutionid}
               <p>Helyes válasz!</p>
             {:else}
               <p>Sanjos nem jó válasz...</p>

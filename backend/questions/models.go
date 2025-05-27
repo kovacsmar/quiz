@@ -22,10 +22,5 @@ type Questions struct {
 }
 
 type Solution struct {
-	TippID     int `json:"tippid"`
 	SolutionID int `json:"solutionid"`
-}
-
-type Tipp struct {
-	TippID int `json:"tippid"`
 }
