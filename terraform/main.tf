@@ -27,17 +27,11 @@ module "data_s3" {
   source = "./modules/backendS3"
 }
 
-module "backend_lambda_iam" {
-  source = "./modules/lambdaIAM"
-
-  data_s3_arn = module.data_s3.backend_bucket_arn
-}
-
 module "questionsLambda" {
   source = "./modules/questionsLambda"
 
-  data_s3_name   = module.data_s3.backend_data_S3end_bucket_name
-  lambda_iam_arn = module.backend_lambda_iam.lambda_role_arn
+  data_s3_name = module.data_s3.backend_data_S3end_bucket_name
+  data_s3_arn  = module.data_s3.backend_bucket_arn
 }
 
 module "api_gateway" {
