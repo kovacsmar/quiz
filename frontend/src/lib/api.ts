@@ -1,12 +1,10 @@
 import type { Quiz } from "./model";
 import type { Solution } from "./model";
 
-export const getQuestionURL = import.meta.env.VITE_GET_URL;
-
-export const getSolutionURL = import.meta.env.VITE_SOLUTION_URL;
+export const baseURL = import.meta.env.VITE_GET_URL;
 
 export async function getQuestion(): Promise<Quiz> {
-  const response = await fetch(getQuestionURL, {
+  const response = await fetch(`${baseURL}/questions`, {
     method: "GET",
   });
 
@@ -19,7 +17,7 @@ export async function getQuestion(): Promise<Quiz> {
 }
 
 export async function getSolution(questionID: number): Promise<Solution> {
-  const response = await fetch(`${getSolutionURL}/${questionID}`, {
+  const response = await fetch(`${baseURL}/questions/answer/${questionID}`, {
     method: "GET",
   });
 
