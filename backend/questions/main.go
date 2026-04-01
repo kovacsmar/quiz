@@ -145,6 +145,13 @@ func answerHandler(request events.APIGatewayProxyRequest) (events.APIGatewayProx
 		}, err
 	}
 
+	if qID >= len(questions.Questions) {
+		return events.APIGatewayProxyResponse{
+			StatusCode: 400,
+			Body:       `{ "error": "Not a valid ID"}`,
+		}, nil
+	}
+
 	res := Solution{
 		SolutionID: questions.Questions[qID].SolutionID,
 	}

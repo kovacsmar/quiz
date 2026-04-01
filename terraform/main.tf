@@ -1,11 +1,5 @@
 terraform {
-  backend "s3" {
-    # goblininahat-quizgame-tf-state
-    bucket       = "goblininahat-quizgame-tf-state"
-    key          = "quizgame.tfstate"
-    use_lockfile = true
-    region       = "eu-central-1"
-  }
+  backend "s3" {}
   required_providers {
     aws = {
       source  = "hashicorp/aws"

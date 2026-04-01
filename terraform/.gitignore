@@ -1,2 +1,3 @@
 .terraform*
 archive/lambda_function_payload.zip
+backend.hcl
